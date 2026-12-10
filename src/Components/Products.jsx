@@ -1,0 +1,1133 @@
+
+import { useState } from "react";
+
+let Products = ({ updateCart }) => {
+
+
+    let fakestoreApi = [
+
+        {
+            "id": 1,
+            "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
+            "price": 109.95,
+            "description": "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
+            "category": "men's clothing",
+            "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
+            "rating": {
+                "rate": 3.9,
+                "count": 120
+            }
+        },
+        {
+            "id": 2,
+            "title": "Mens Casual Premium Slim Fit T-Shirts ",
+            "price": 22.3,
+            "description": "Slim-fitting style, contrast raglan long sleeve, three-button henley placket, light weight & soft fabric for breathable and comfortable wearing. And Solid stitched shirts with round neck made for durability and a great fit for casual fashion wear and diehard baseball fans. The Henley style round neckline includes a three-button placket.",
+            "category": "men's clothing",
+            "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png",
+            "rating": {
+                "rate": 4.1,
+                "count": 259
+            }
+        },
+        {
+            "id": 3,
+            "title": "Mens Cotton Jacket",
+            "price": 55.99,
+            "description": "great outerwear jackets for Spring/Autumn/Winter, suitable for many occasions, such as working, hiking, camping, mountain/rock climbing, cycling, traveling or other outdoors. Good gift choice for you or your family member. A warm hearted love to Father, husband or son in this thanksgiving or Christmas Day.",
+            "category": "men's clothing",
+            "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_t.png",
+            "rating": {
+                "rate": 4.7,
+                "count": 500
+            }
+        },
+        {
+            "id": 4,
+            "title": "Mens Casual Slim Fit",
+            "price": 15.99,
+            "description": "The color could be slightly different between on the screen and in practice. / Please note that body builds vary by person, therefore, detailed size information should be reviewed below on the product description.",
+            "category": "men's clothing",
+            "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png",
+            "rating": {
+                "rate": 2.1,
+                "count": 430
+            }
+        },
+        {
+            "id": 5,
+            "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
+            "price": 695,
+            "description": "From our Legends Collection, the Naga was inspired by the mythical water dragon that protects the ocean's pearl. Wear facing inward to be bestowed with love and abundance, or outward for protection.",
+            "category": "jewelery",
+            "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png",
+            "rating": {
+                "rate": 4.6,
+                "count": 400
+            }
+        },
+        {
+            "id": 6,
+            "title": "Solid Gold Petite Micropave ",
+            "price": 168,
+            "description": "Satisfaction Guaranteed. Return or exchange any order within 30 days.Designed and sold by Hafeez Center in the United States. Satisfaction Guaranteed. Return or exchange any order within 30 days.",
+            "category": "jewelery",
+            "image": "https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_t.png",
+            "rating": {
+                "rate": 3.9,
+                "count": 70
+            }
+        },
+        {
+            "id": 7,
+            "title": "White Gold Plated Princess",
+            "price": 9.99,
+            "description": "Classic Created Wedding Engagement Solitaire Diamond Promise Ring for Her. Gifts to spoil your love more for Engagement, Wedding, Anniversary, Valentine's Day...",
+            "category": "jewelery",
+            "image": "https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_t.png",
+            "rating": {
+                "rate": 3,
+                "count": 400
+            }
+        },
+        {
+            "id": 8,
+            "title": "Pierced Owl Rose Gold Plated Stainless Steel Double",
+            "price": 10.99,
+            "description": "Rose Gold Plated Double Flared Tunnel Plug Earrings. Made of 316L Stainless Steel",
+            "category": "jewelery",
+            "image": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_t.png",
+            "rating": {
+                "rate": 1.9,
+                "count": 100
+            }
+        },
+        {
+            "id": 9,
+            "title": "WD 2TB Elements Portable External Hard Drive - USB 3.0 ",
+            "price": 64,
+            "description": "USB 3.0 and USB 2.0 Compatibility Fast data transfers Improve PC Performance High Capacity; Compatibility Formatted NTFS for Windows 10, Windows 8.1, Windows 7; Reformatting may be required for other operating systems; Compatibility may vary depending on user’s hardware configuration and operating system",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png",
+            "rating": {
+                "rate": 3.3,
+                "count": 203
+            }
+        },
+        {
+            "id": 10,
+            "title": "SanDisk SSD PLUS 1TB Internal SSD - SATA III 6 Gb/s",
+            "price": 109,
+            "description": "Easy upgrade for faster boot up, shutdown, application load and response (As compared to 5400 RPM SATA 2.5” hard drive; Based on published specifications and internal benchmarking tests using PCMark vantage scores) Boosts burst write performance, making it ideal for typical PC workloads The perfect balance of performance and reliability Read/write speeds of up to 535MB/s/450MB/s (Based on internal testing; Performance may vary depending upon drive capacity, host device, OS and application.)",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_t.png",
+            "rating": {
+                "rate": 2.9,
+                "count": 470
+            }
+        },
+        {
+            "id": 11,
+            "title": "Silicon Power 256GB SSD 3D NAND A55 SLC Cache Performance Boost SATA III 2.5",
+            "price": 109,
+            "description": "3D NAND flash are applied to deliver high transfer speeds Remarkable transfer speeds that enable faster bootup and improved overall system performance. The advanced SLC Cache Technology allows performance boost and longer lifespan 7mm slim design suitable for Ultrabooks and Ultra-slim notebooks. Supports TRIM command, Garbage Collection technology, RAID, and ECC (Error Checking & Correction) to provide the optimized performance and enhanced reliability.",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_t.png",
+            "rating": {
+                "rate": 4.8,
+                "count": 319
+            }
+        },
+        {
+            "id": 12,
+            "title": "WD 4TB Gaming Drive Works with Playstation 4 Portable External Hard Drive",
+            "price": 114,
+            "description": "Expand your PS4 gaming experience, Play anywhere Fast and easy, setup Sleek design with high capacity, 3-year manufacturer's limited warranty",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_t.png",
+            "rating": {
+                "rate": 4.8,
+                "count": 400
+            }
+        },
+        {
+            "id": 13,
+            "title": "Acer SB220Q bi 21.5 inches Full HD (1920 x 1080) IPS Ultra-Thin",
+            "price": 599,
+            "description": "21. 5 inches Full HD (1920 x 1080) widescreen IPS display And Radeon free Sync technology. No compatibility for VESA Mount Refresh Rate: 75Hz - Using HDMI port Zero-frame design | ultra-thin | 4ms response time | IPS panel Aspect ratio - 16: 9. Color Supported - 16. 7 million colors. Brightness - 250 nit Tilt angle -5 degree to 15 degree. Horizontal viewing angle-178 degree. Vertical viewing angle-178 degree 75 hertz",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_t.png",
+            "rating": {
+                "rate": 2.9,
+                "count": 250
+            }
+        },
+        {
+            "id": 14,
+            "title": "Samsung 49-Inch CHG90 144Hz Curved Gaming Monitor (LC49HG90DMNXZA) – Super Ultrawide Screen QLED ",
+            "price": 999.99,
+            "description": "49 INCH SUPER ULTRAWIDE 32:9 CURVED GAMING MONITOR with dual 27 inch screen side by side QUANTUM DOT (QLED) TECHNOLOGY, HDR support and factory calibration provides stunningly realistic and accurate color and contrast 144HZ HIGH REFRESH RATE and 1ms ultra fast response time work to eliminate motion blur, ghosting, and reduce input lag",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_t.png",
+            "rating": {
+                "rate": 2.2,
+                "count": 140
+            }
+        },
+        {
+            "id": 15,
+            "title": "BIYLACLESEN Women's 3-in-1 Snowboard Jacket Winter Coats",
+            "price": 56.99,
+            "description": "Note:The Jackets is US standard size, Please choose size as your usual wear Material: 100% Polyester; Detachable Liner Fabric: Warm Fleece. Detachable Functional Liner: Skin Friendly, Lightweigt and Warm.Stand Collar Liner jacket, keep you warm in cold weather. Zippered Pockets: 2 Zippered Hand Pockets, 2 Zippered Pockets on Chest (enough to keep cards or keys)and 1 Hidden Pocket Inside.Zippered Hand Pockets and Hidden Pocket keep your things secure. Humanized Design: Adjustable and Detachable Hood and Adjustable cuff to prevent the wind and water,for a comfortable fit. 3 in 1 Detachable Design provide more convenience, you can separate the coat and inner as needed, or wear it together. It is suitable for different season and help you adapt to different climates",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_t.png",
+            "rating": {
+                "rate": 2.6,
+                "count": 235
+            }
+        },
+        {
+            "id": 16,
+            "title": "Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket",
+            "price": 29.95,
+            "description": "100% POLYURETHANE(shell) 100% POLYESTER(lining) 75% POLYESTER 25% COTTON (SWEATER), Faux leather material for style and comfort / 2 pockets of front, 2-For-One Hooded denim style faux leather jacket, Button detail on waist / Detail stitching at sides, HAND WASH ONLY / DO NOT BLEACH / LINE DRY / DO NOT IRON",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_t.png",
+            "rating": {
+                "rate": 2.9,
+                "count": 340
+            }
+        },
+        {
+            "id": 17,
+            "title": "Rain Jacket Women Windbreaker Striped Climbing Raincoats",
+            "price": 39.99,
+            "description": "Lightweight perfet for trip or casual wear---Long sleeve with hooded, adjustable drawstring waist design. Button and zipper front closure raincoat, fully stripes Lined and The Raincoat has 2 side pockets are a good size to hold all kinds of things, it covers the hips, and the hood is generous but doesn't overdo it.Attached Cotton Lined Hood with Adjustable Drawstrings give it a real styled look.",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/71HblAHs5xL._AC_UY879_-2t.png",
+            "rating": {
+                "rate": 3.8,
+                "count": 679
+            }
+        },
+        {
+            "id": 18,
+            "title": "MBJ Women's Solid Short Sleeve Boat Neck V ",
+            "price": 9.85,
+            "description": "95% RAYON 5% SPANDEX, Made in USA or Imported, Do Not Bleach, Lightweight fabric with great stretch for comfort, Ribbed on sleeves and neckline / Double stitching on bottom hem",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_t.png",
+            "rating": {
+                "rate": 4.7,
+                "count": 130
+            }
+        },
+        {
+            "id": 19,
+            "title": "Opna Women's Short Sleeve Moisture",
+            "price": 7.95,
+            "description": "100% Polyester, Machine wash, 100% cationic polyester interlock, Machine Wash & Pre Shrunk for a Great Fit, Lightweight, roomy and highly breathable with moisture wicking fabric which helps to keep moisture away, Soft Lightweight Fabric with comfortable V-neck collar and a slimmer fit, delivers a sleek, more feminine silhouette and Added Comfort",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_t.png",
+            "rating": {
+                "rate": 4.5,
+                "count": 146
+            }
+        },
+
+        {
+            "_id": 101,
+            "title": "Canon EOS Rebel T100",
+            "des": "Canon EOS Rebel T100 Digital SLR Camera with 18-55mm Lens Kit, 18 Megapixel Sensor, Wi-Fi, DIGIC4+, SanDisk 32GB Memory Card and Live View Shooting",
+            "oldPrice": 700,
+            "price": 559.99,
+            "brand": "Canon",
+            "image": "https://i.ibb.co/1r28gMk/1.webp",
+            "isNew": true,
+            "category": "Electronics"
+        },
+        {
+            "_id": 102,
+            "title": "DJI Air",
+            "des": "DJI Mini 2 Fly More Combo - Ultralight Foldable Drone, 3-Axis Gimbal with 4K Camera, 12MP Photos, 31 Min Flight Time",
+            "oldPrice": 1050,
+            "price": 999,
+            "brand": "DJI",
+            "image": "https://i.ibb.co/qdfB3s6/2.webp",
+            "isNew": true,
+            "category": "Electronics"
+        },
+        {
+            "_id": 103,
+            "title": "Apple 10.2-inch iPad",
+            "des": "2021 Apple 10.2-inch iPad Wi-Fi 64GB - Space Gray (9th Generation)",
+            "oldPrice": 329,
+            "price": 269,
+            "brand": "Apple",
+            "image": "https://i.ibb.co/VL1Dnv1/4.webp",
+            "isNew": true,
+            "category": "Electronics"
+        },
+        {
+            "_id": 104,
+            "title": "iPhone 14",
+            "des": "AT&T iPhone 14 128GB Midnight",
+            "oldPrice": 1745.99,
+            "price": 1200,
+            "brand": "Apple",
+            "image": "https://i.ibb.co/5F3nWv6/7.webp",
+            "isNew": true,
+            "category": "Electronics"
+        },
+        {
+            "_id": 105,
+            "title": "Apple Watch SE",
+            "des": "Apple Watch SE (2nd Gen) GPS 40mm Midnight Aluminum Case with Midnight Sport Band - S/M",
+            "oldPrice": 299,
+            "price": 249,
+            "brand": "Apple",
+            "image": "https://i.ibb.co/xgZWmdq/8.jpg",
+            "isNew": true,
+            "category": "Electronics"
+        },
+        {
+            "_id": 106,
+            "title": "Beats Solo3",
+            "des": "Beats Solo3 Wireless On-Ear Headphones with Apple W1 Headphone Chip, Black, MX432LL/A",
+            "oldPrice": 120.99,
+            "price": 130.09,
+            "brand": "Beats by Dr. Dre",
+            "image": "https://i.ibb.co/rQKjVC2/5.webp",
+            "isNew": true,
+            "category": "Electronics"
+        },
+        {
+            "_id": 107,
+            "title": "uhomepro TV Stand Cabinet",
+            "des": "uhomepro TV Stand Cabinet for Living Room up to 55 Television, Entertainment Center with RGB LED Lights and Storage Shelves Furniture, Black High Gloss TV Cabinet Console Table, Q15709",
+            "oldPrice": 219.99,
+            "price": 125.99,
+            "brand": "uhomepro",
+            "image": "https://i.ibb.co/Ycz8hkV/6.webp",
+            "isNew": true,
+            "category": "Home Decoration"
+        },
+        {
+            "_id": 108,
+            "title": "T-Shirt Men",
+            "des": "St Patricks Day T-Shirt Men -Image by Shutterstock, Male XX-Large",
+            "oldPrice": 15,
+            "price": 18.99,
+            "brand": "Smartprints",
+            "image": "https://i.ibb.co/BLCDw7v/3.webp",
+            "isNew": true,
+            "category": "Fashion"
+        },
+        {
+            "_id": 109,
+            "title": "Picnic Table Bench Set",
+            "des": "Costway Picnic Table Bench Set Outdoor Backyard Patio Garden Party Dining All Weather Black",
+            "oldPrice": 169.99,
+            "price": 298,
+            "brand": "Costway",
+            "image": "https://i.ibb.co/qCXcPhq/8.webp",
+            "isNew": true,
+            "category": "Home Decoration"
+        },
+        {
+            "_id": 110,
+            "title": "Grill Heavy Duty",
+            "des": "Expert Grill Heavy Duty 24-Inch Charcoal Grill, Black",
+            "oldPrice": 120,
+            "price": 107,
+            "brand": "Expert Grill",
+            "image": "https://i.ibb.co/TTS9wY4/9.webp",
+            "isNew": true,
+            "category": "Equipments"
+        },
+        {
+            "_id": 111,
+            "title": "Girls Cropped",
+            "des": "Free Assembly Girls Cropped Mixed Cable Knit Fair Isle Sweater, Sizes 4-18",
+            "oldPrice": 20,
+            "price": 15.31,
+            "brand": "Free Assembly",
+            "image": "https://i.ibb.co/BVzsqvz/10.webp",
+            "isNew": true,
+            "category": "Fashion"
+        },
+        {
+            "_id": 112,
+            "title": "Night of Olay Firming Night Cream Face Moisturizer, 1.9 oz",
+            "des": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since",
+            "oldPrice": 12,
+            "price": 7.98,
+            "brand": "Olay",
+            "image": "https://i.ibb.co/zPDcCQY/top4.webp",
+            "isNew": true,
+            "category": "Beauty Product"
+        },
+        {
+            "_id": 113,
+            "title": "Face LiquidSweet Lightweight Beauty Products for Women",
+            "des": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since",
+            "oldPrice": 10,
+            "price": 7.62,
+            "brand": "unknown",
+            "image": "https://i.ibb.co/QC4L3RF/top8.jpg",
+            "isNew": true,
+            "category": "Beauty Product"
+        },
+        {
+            "_id": 114,
+            "title": "L'Oreal Paris Revitalift Triple Power Anti-Aging Cream Face Moisturizer 1.7 oz",
+            "des": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since",
+            "oldPrice": 35,
+            "price": 21.91,
+            "brand": "L'Oreal Paris",
+            "image": "https://i.ibb.co/dKmw2sC/top2.webp",
+            "isNew": true,
+            "category": "Beauty Product"
+        },
+        {
+            "_id": 115,
+            "title": "L'Oreal Paris 55+ Moisturizer Anti-Aging Face Moisturizer, Wrinkle Expert, 1.7 oz",
+            "des": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since",
+            "oldPrice": 23.65,
+            "price": 10.63,
+            "brand": "L'Oreal Paris",
+            "image": "https://i.ibb.co/sJwg0YF/top1.webp",
+            "isNew": true,
+            "category": "Beauty Product"
+        },
+        {
+            "_id": 116,
+            "title": "Vaseline Intensive Care™ Advanced Repair Unscented Body Lotion, 20.3 oz",
+            "des": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since",
+            "oldPrice": 9.99,
+            "price": 6.98,
+            "brand": "Vaseline",
+            "image": "https://i.ibb.co/v1sPXLq/top5.webp",
+            "isNew": true,
+            "category": "Beauty Product"
+        },
+        {
+            "_id": 117,
+            "title": "CeraVe Healing Ointment, Protects and Soothes Cracked Skin, 12 oz",
+            "des": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since",
+            "oldPrice": 25.35,
+            "price": 20.87,
+            "brand": "CeraVe",
+            "image": "https://i.ibb.co/yPJjB3r/top6.webp",
+            "isNew": false,
+            "category": "Beauty Product"
+        },
+        {
+            "_id": 118,
+            "title": "Neutrogena Hydro Boost Hyaluronic Acid Water Gel Face Moisturizer, 1.7 oz",
+            "des": "Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "oldPrice": 29,
+            "price": 19.97,
+            "brand": "Neutrogena",
+            "image": "https://i.ibb.co/zmw8xFY/top7.webp",
+            "isNew": true,
+            "category": "Beauty Product"
+        },
+        {
+            "_id": 119,
+            "title": "L'Oreal Paris Collagen Moisture Filler Facial Treatment Day Night Cream, Anti-Aging, 1.7 oz",
+            "des": "Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "oldPrice": 14,
+            "price": 8.98,
+            "brand": "L'Oreal Paris",
+            "image": "https://i.ibb.co/vHJkwzt/top3.webp",
+            "isNew": false,
+            "category": "Beauty Product"
+        },
+        {
+            "_id": 120,
+            "title": "Girls Sleeveless Cutout",
+            "des": "Free Assembly Girls Sleeveless Cutout Jumpsuit, Sizes 4-18",
+            "oldPrice": 52,
+            "price": 22,
+            "brand": "Free Assembly",
+            "image": "https://i.ibb.co/BNXTLkq/12.webp",
+            "isNew": false,
+            "category": "Fashion"
+        },
+        {
+            "id": 20,
+            "title": "DANVOUY Womens T Shirt Casual Cotton Short",
+            "price": 12.99,
+            "description": "95%Cotton,5%Spandex, Features: Casual, Short Sleeve, Letter Print,V-Neck,Fashion Tees, The fabric is soft and has some stretch., Occasion: Casual/Office/Beach/School/Home/Street. Season: Spring,Summer,Autumn,Winter.",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_t.png",
+            "rating": {
+                "rate": 3.6,
+                "count": 145
+            }
+        },
+        {
+            "_id": 1,
+            "title": "Long sleeve Jacket",
+            "isNew": true,
+            "oldPrice": "200",
+            "price": 150,
+            "discountedPrice": 135,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "jacket",
+            "stock": 50,
+            "brand": "FashionTrend",
+            "size": [
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "https://images.pexels.com/photos/2584269/pexels-photo-2584269.jpeg",
+            "rating": 4
+        },
+        {
+            "_id": 2,
+            "title": "Jacket with wollen hat",
+            "isNew": true,
+            "oldPrice": "70",
+            "price": 65,
+            "discountedPrice": 58.5,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "jacket",
+            "stock": 30,
+            "brand": "CozyWear",
+            "size": [
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "https://images.pexels.com/photos/2681751/pexels-photo-2681751.jpeg",
+            "rating": 3
+        },
+        {
+            "_id": 3,
+            "title": "Compact fashion t-shirt",
+            "isNew": true,
+            "oldPrice": "70",
+            "price": 55.99,
+            "discountedPrice": 50.39,
+            "description": "Lorem ipsumドル sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "t-shirt",
+            "stock": 100,
+            "brand": "TrendyTees",
+            "size": [
+                "XS",
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "https://images.pexels.com/photos/2752045/pexels-photo-2752045.jpeg",
+            "rating": 3
+        },
+        {
+            "_id": 4,
+            "title": "Blue jins",
+            "isNew": true,
+            "oldPrice": "70",
+            "price": 50,
+            "discountedPrice": 45,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "jeans",
+            "stock": 75,
+            "brand": "DenimCo",
+            "size": [
+                "28",
+                "30",
+                "32",
+                "34"
+            ],
+            "image": "https://images.pexels.com/photos/1485031/pexels-photo-1485031.jpeg",
+            "rating": 3
+        },
+        {
+            "_id": 5,
+            "title": "Skirts with full setup",
+            "isNew": true,
+            "oldPrice": "800",
+            "price": 695,
+            "discountedPrice": 625.5,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "skirt set",
+            "stock": 20,
+            "brand": "ElegantWear",
+            "size": [
+                "S",
+                "M"
+            ],
+            "image": "https://images.pexels.com/photos/1631181/pexels-photo-1631181.jpeg",
+            "rating": 5
+        },
+        {
+            "_id": 6,
+            "title": "Yellow Hoody",
+            "isNew": false,
+            "oldPrice": "200",
+            "price": 180,
+            "discountedPrice": 162,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "men",
+            "type": "hoodie",
+            "stock": 40,
+            "brand": "UrbanVibe",
+            "size": [
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg",
+            "rating": 4
+        },
+        {
+            "_id": 7,
+            "title": "Black t-shirt for women",
+            "isNew": false,
+            "oldPrice": "60",
+            "price": 20,
+            "discountedPrice": 18,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "t-shirt",
+            "stock": 120,
+            "brand": "BasicTees",
+            "size": [
+                "XS",
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "https://images.pexels.com/photos/2010812/pexels-photo-2010812.jpeg",
+            "rating": 2
+        },
+        {
+            "_id": 8,
+            "title": "Gouwn with Red velvet",
+            "isNew": false,
+            "oldPrice": "500",
+            "price": 350,
+            "discountedPrice": 315,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "gown",
+            "stock": 15,
+            "brand": "LuxuryDress",
+            "size": [
+                "S",
+                "M"
+            ],
+            "image": "https://images.pexels.com/photos/2233703/pexels-photo-2233703.jpeg",
+            "rating": 3
+        },
+        {
+            "_id": 9,
+            "title": "Pink beauty",
+            "isNew": false,
+            "oldPrice": "150",
+            "price": 100,
+            "discountedPrice": 90,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "dress",
+            "stock": 25,
+            "brand": "ChicStyle",
+            "size": [
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "https://images.pexels.com/photos/2065195/pexels-photo-2065195.jpeg",
+            "rating": 3
+        },
+        {
+            "_id": 10,
+            "title": "Jean's stylish Jacket",
+            "isNew": false,
+            "oldPrice": "250",
+            "price": 245,
+            "discountedPrice": 220.5,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "men",
+            "type": "jacket",
+            "stock": 35,
+            "brand": "DenimCo",
+            "size": [
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg",
+            "rating": 5
+        },
+        {
+            "_id": 11,
+            "title": "Jamdani Saree",
+            "isNew": false,
+            "oldPrice": "1000",
+            "price": 800,
+            "discountedPrice": 720,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "saree",
+            "stock": 10,
+            "brand": "TraditionalThreads",
+            "size": [
+                "One Size"
+            ],
+            "image": "https://images.pexels.com/photos/3363204/pexels-photo-3363204.jpeg",
+            "rating": 4
+        },
+        {
+            "_id": 12,
+            "title": "Black Jacket",
+            "isNew": false,
+            "oldPrice": "200",
+            "price": 140,
+            "discountedPrice": 126,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "men",
+            "type": "jacket",
+            "stock": 45,
+            "brand": "UrbanVibe",
+            "size": [
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "https://images.pexels.com/photos/983497/pexels-photo-983497.jpeg",
+            "rating": 3
+        },
+        {
+            "_id": 13,
+            "title": "Black top with jeans",
+            "isNew": false,
+            "oldPrice": "130",
+            "price": 120,
+            "discountedPrice": 108,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "top and jeans",
+            "stock": 60,
+            "brand": "CasualChic",
+            "size": [
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "https://images.pexels.com/photos/3672825/pexels-photo-3672825.jpeg",
+            "rating": 4
+        },
+        {
+            "_id": 14,
+            "title": "Clothes with bag",
+            "isNew": false,
+            "oldPrice": "80",
+            "price": 50,
+            "discountedPrice": 45,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "kids",
+            "type": "set",
+            "stock": 80,
+            "brand": "KidsTrend",
+            "size": [
+                "2T",
+                "3T",
+                "4T"
+            ],
+            "image": "https://images.pexels.com/photos/36029/aroni-arsa-children-little.jpg",
+            "rating": 2
+        },
+        {
+            "_id": 15,
+            "title": "Stylish jeans in lightblue",
+            "isNew": false,
+            "oldPrice": "120",
+            "price": 100,
+            "discountedPrice": 90,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "jeans",
+            "stock": 70,
+            "brand": "DenimCo",
+            "size": [
+                "28",
+                "30",
+                "32"
+            ],
+            "image": "https://images.pexels.com/photos/2738792/pexels-photo-2738792.jpeg",
+            "rating": 4
+        },
+        {
+            "_id": 16,
+            "title": "Unknown horizon",
+            "isNew": false,
+            "oldPrice": "400",
+            "price": 350,
+            "discountedPrice": 315,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "men",
+            "type": "jacket",
+            "stock": 25,
+            "brand": "AdventureWear",
+            "size": [
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "https://images.pexels.com/photos/2866077/pexels-photo-2866077.jpeg",
+            "rating": 4
+        },
+        {
+            "_id": 17,
+            "title": "Light tops",
+            "isNew": false,
+            "oldPrice": "140",
+            "price": 120,
+            "discountedPrice": 108,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "top",
+            "stock": 90,
+            "brand": "CasualChic",
+            "size": [
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "https://images.pexels.com/photos/2010925/pexels-photo-2010925.jpeg",
+            "rating": 3
+        },
+        {
+            "_id": 18,
+            "title": "Khakhi jeans",
+            "isNew": false,
+            "oldPrice": "250",
+            "price": 190,
+            "discountedPrice": 171,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "jeans",
+            "stock": 65,
+            "brand": "DenimCo",
+            "size": [
+                "28",
+                "30",
+                "32",
+                "34"
+            ],
+            "image": "https://images.pexels.com/photos/3054973/pexels-photo-3054973.jpeg",
+            "rating": 4
+        },
+        {
+            "_id": 19,
+            "title": "Black full sleeve",
+            "isNew": false,
+            "oldPrice": "180",
+            "price": 170,
+            "discountedPrice": 153,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "women",
+            "type": "top",
+            "stock": 55,
+            "brand": "TrendyTees",
+            "size": [
+                "S",
+                "M",
+                "L"
+            ],
+            "image": "https://images.pexels.com/photos/2693849/pexels-photo-2693849.jpeg",
+            "rating": 3
+        },
+        {
+            "_id": 20,
+            "title": "Formal for Men",
+            "isNew": false,
+            "oldPrice": "500",
+            "price": 490,
+            "discountedPrice": 441,
+            "description": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla non magni facili blanditiis molestias soluta eveniet illum accusantium eius mollitia eligendi, ex iste doloribus magnam.",
+            "category": "men",
+            "type": "suit",
+            "stock": 20,
+            "brand": "FormalFit",
+            "size": [
+                "M",
+                "L",
+                "XL"
+            ],
+            "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg",
+            "rating": 5
+        },
+
+        {
+            "id": 1,
+            "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
+            "price": 109.95,
+            "description": "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
+            "category": "men's clothing",
+            "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg",
+            "rating": {
+                "rate": 3.9,
+                "count": 120
+            }
+        },
+        {
+            "id": 2,
+            "title": "Mens Casual Premium Slim Fit T-Shirts ",
+            "price": 22.3,
+            "description": "Slim-fitting style, contrast raglan long sleeve, three-button henley placket, light weight & soft fabric for breathable and comfortable wearing. And Solid stitched shirts with round neck made for durability and a great fit for casual fashion wear and diehard baseball fans. The Henley style round neckline includes a three-button placket.",
+            "category": "men's clothing",
+            "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg",
+            "rating": {
+                "rate": 4.1,
+                "count": 259
+            }
+        },
+        {
+            "id": 3,
+            "title": "Mens Cotton Jacket",
+            "price": 55.99,
+            "description": "great outerwear jackets for Spring/Autumn/Winter, suitable for many occasions, such as working, hiking, camping, mountain/rock climbing, cycling, traveling or other outdoors. Good gift choice for you or your family member. A warm hearted love to Father, husband or son in this thanksgiving or Christmas Day.",
+            "category": "men's clothing",
+            "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg",
+            "rating": {
+                "rate": 4.7,
+                "count": 500
+            }
+        },
+        {
+            "id": 4,
+            "title": "Mens Casual Slim Fit",
+            "price": 15.99,
+            "description": "The color could be slightly different between on the screen and in practice. / Please note that body builds vary by person, therefore, detailed size information should be reviewed below on the product description.",
+            "category": "men's clothing",
+            "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg",
+            "rating": {
+                "rate": 2.1,
+                "count": 430
+            }
+        },
+        {
+            "id": 5,
+            "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
+            "price": 695,
+            "description": "From our Legends Collection, the Naga was inspired by the mythical water dragon that protects the ocean's pearl. Wear facing inward to be bestowed with love and abundance, or outward for protection.",
+            "category": "jewelery",
+            "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg",
+            "rating": {
+                "rate": 4.6,
+                "count": 400
+            }
+        },
+        {
+            "id": 6,
+            "title": "Solid Gold Petite Micropave ",
+            "price": 168,
+            "description": "Satisfaction Guaranteed. Return or exchange any order within 30 days.Designed and sold by Hafeez Center in the United States. Satisfaction Guaranteed. Return or exchange any order within 30 days.",
+            "category": "jewelery",
+            "image": "https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_.jpg",
+            "rating": {
+                "rate": 3.9,
+                "count": 70
+            }
+        },
+        {
+            "id": 7,
+            "title": "White Gold Plated Princess",
+            "price": 9.99,
+            "description": "Classic Created Wedding Engagement Solitaire Diamond Promise Ring for Her. Gifts to spoil your love more for Engagement, Wedding, Anniversary, Valentine's Day...",
+            "category": "jewelery",
+            "image": "https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_.jpg",
+            "rating": {
+                "rate": 3,
+                "count": 400
+            }
+        },
+        {
+            "id": 8,
+            "title": "Pierced Owl Rose Gold Plated Stainless Steel Double",
+            "price": 10.99,
+            "description": "Rose Gold Plated Double Flared Tunnel Plug Earrings. Made of 316L Stainless Steel",
+            "category": "jewelery",
+            "image": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_.jpg",
+            "rating": {
+                "rate": 1.9,
+                "count": 100
+            }
+        },
+        {
+            "id": 9,
+            "title": "WD 2TB Elements Portable External Hard Drive - USB 3.0 ",
+            "price": 64,
+            "description": "USB 3.0 and USB 2.0 Compatibility Fast data transfers Improve PC Performance High Capacity; Compatibility Formatted NTFS for Windows 10, Windows 8.1, Windows 7; Reformatting may be required for other operating systems; Compatibility may vary depending on user’s hardware configuration and operating system",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg",
+            "rating": {
+                "rate": 3.3,
+                "count": 203
+            }
+        },
+        {
+            "id": 10,
+            "title": "SanDisk SSD PLUS 1TB Internal SSD - SATA III 6 Gb/s",
+            "price": 109,
+            "description": "Easy upgrade for faster boot up, shutdown, application load and response (As compared to 5400 RPM SATA 2.5” hard drive; Based on published specifications and internal benchmarking tests using PCMark vantage scores) Boosts burst write performance, making it ideal for typical PC workloads The perfect balance of performance and reliability Read/write speeds of up to 535MB/s/450MB/s (Based on internal testing; Performance may vary depending upon drive capacity, host device, OS and application.)",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_.jpg",
+            "rating": {
+                "rate": 2.9,
+                "count": 470
+            }
+        },
+        {
+            "id": 11,
+            "title": "Silicon Power 256GB SSD 3D NAND A55 SLC Cache Performance Boost SATA III 2.5",
+            "price": 109,
+            "description": "3D NAND flash are applied to deliver high transfer speeds Remarkable transfer speeds that enable faster bootup and improved overall system performance. The advanced SLC Cache Technology allows performance boost and longer lifespan 7mm slim design suitable for Ultrabooks and Ultra-slim notebooks. Supports TRIM command, Garbage Collection technology, RAID, and ECC (Error Checking & Correction) to provide the optimized performance and enhanced reliability.",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_.jpg",
+            "rating": {
+                "rate": 4.8,
+                "count": 319
+            }
+        },
+        {
+            "id": 12,
+            "title": "WD 4TB Gaming Drive Works with Playstation 4 Portable External Hard Drive",
+            "price": 114,
+            "description": "Expand your PS4 gaming experience, Play anywhere Fast and easy, setup Sleek design with high capacity, 3-year manufacturer's limited warranty",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_.jpg",
+            "rating": {
+                "rate": 4.8,
+                "count": 400
+            }
+        },
+        {
+            "id": 13,
+            "title": "Acer SB220Q bi 21.5 inches Fulliny HD (1920 x 1080) IPS Ultra-Thin",
+            "price": 599,
+            "description": "21. 5 inches Full HD (1920 x 1080) widescreen IPS display And Radeon free Sync technology. No6 compatibility for VESA Mount Refresh Rate: 75Hz - Using HDMI port Zero-frame design | ultra-thin | 4ms response time | IPS panel Aspect ratio - 16: 9. Color Supported - 16. 7 million colors. Brightness - 250 nit Tilt angle -5 degree to 15 degree. Horizontal viewing angle-178 degree. Vertical viewing angle-178 degree 75 hertz",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_.jpg",
+            "rating": {
+                "rate": 2.9,
+                "count": 250
+            }
+        },
+        {
+            "id": 14,
+            "title": "Samsung 49-Inch CHG90 144Hz Curved Gaming Monitor (LC49HG90DMNXZA) – Super Ultrawide Screen QLED ",
+            "price": 999.99,
+            "description": "49 INCH SUPER ULTRAWIDE 32:9 CURVED GAMING MONITOR with dual 27 inch screen side by side QUANTUM DOT (QLED) TECHNOLOGY, HDR support and factory calibration provides stunningly realistic and accurate color and contrast 144HZ HIGH REFRESH RATE and 1ms ultra fast response time work to eliminate motion blur, ghosting, and reduce input lag",
+            "category": "electronics",
+            "image": "https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_.jpg",
+            "rating": {
+                "rate": 2.2,
+                "count": 140
+            }
+        },
+        {
+            "id": 15,
+            "title": "BIYLACLESEN Women's 3-in-1 Snowboard Jacket Winter Coats",
+            "price": 56.99,
+            "description": "Note:The Jackets is US standard size, Please choose size as your usual wear Material: 100% Polyester; Detachable Liner Fabric: Warm Fleece. Detachable Functional Liner: Skin Friendly, Lightweigt and Warm.Stand Collar Liner jacket, keep you warm in cold weather. Zippered Pockets: 2 Zippered Hand Pockets, 2 Zippered Pockets on Chest (enough to keep cards or keys)and 1 Hidden Pocket Inside.Zippered Hand Pockets and Hidden Pocket keep your things secure. Humanized Design: Adjustable and Detachable Hood and Adjustable cuff to prevent the wind and water,for a comfortable fit. 3 in 1 Detachable Design provide more convenience, you can separate the coat and inner as needed, or wear it together. It is suitable for different season and help you adapt to different climates",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_.jpg",
+            "rating": {
+                "rate": 2.6,
+                "count": 235
+            }
+        },
+        {
+            "id": 16,
+            "title": "Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket",
+            "price": 29.95,
+            "description": "100% POLYURETHANE(shell) 100% POLYESTER(lining) 75% POLYESTER 25% COTTON (SWEATER), Faux leather material for style and comfort / 2 pockets of front, 2-For-One Hooded denim style faux leather jacket, Button detail on waist / Detail stitching at sides, HAND WASH ONLY / DO NOT BLEACH / LINE DRY / DO NOT IRON",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_.jpg",
+            "rating": {
+                "rate": 2.9,
+                "count": 340
+            }
+        },
+        {
+            "id": 17,
+            "title": "Rain Jacket Women Windbreaker Striped Climbing Raincoats",
+            "price": 39.99,
+            "description": "Lightweight perfet for trip or casual wear---Long sleeve with hooded, adjustable drawstring waist design. Button and zipper front closure raincoat, fully stripes Lined and The Raincoat has 2 side pockets are a good size to hold all kinds of things, it covers the hips, and the hood is generous but doesn't overdo it.Attached Cotton Lined Hood with Adjustable Drawstrings give it a real styled look.",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/71HblAHs5xL._AC_UY879_-2.jpg",
+            "rating": {
+                "rate": 3.8,
+                "count": 679
+            }
+        },
+        {
+            "id": 18,
+            "title": "MBJ Women's Solid Short Sleeve Boat Neck V ",
+            "price": 9.85,
+            "description": "95% RAYON 5% SPANDEX, Made in USA or Imported, Do Not Bleach, Lightweight fabric with great stretch for comfort, Ribbed on sleeves and neckline / Double stitching on bottom hem",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_.jpg",
+            "rating": {
+                "rate": 4.7,
+                "count": 130
+            }
+        },
+        {
+            "id": 19,
+            "title": "Opna Women's Short Sleeve Moisture",
+            "price": 7.95,
+            "description": "100% Polyester, Machine wash, 100% cationic polyester interlock, Machine Wash & Pre Shrunk for a Great Fit, Lightweight, roomy and highly breathable with moisture wicking fabric which helps to keep moisture away, Soft Lightweight Fabric with comfortable V-neck collar and a slimmer fit, delivers a sleek, more feminine silhouette and Added Comfort",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_.jpg",
+            "rating": {
+                "rate": 4.5,
+                "count": 146
+            }
+        },
+        {
+            "id": 20,
+            "title": "DANVOUY Womens T Shirt Casual Cotton Short",
+            "price": 12.99,
+            "description": "95%Cotton,5%Spandex, Features: Casual, Short Sleeve, Letter Print,V-Neck,Fashion Tees, The fabric is soft and has some stretch., Occasion: Casual/Office/Beach/School/Home/Street. Season: Spring,Summer,Autumn,Winter.",
+            "category": "women's clothing",
+            "image": "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_.jpg",
+            "rating": {
+                "rate": 3.6,
+                "count": 145
+            }
+        }
+    ]
+
+
+    return (
+        <section>
+            {fakestoreApi.map((nokaProd) => (
+                <article className="child-container">
+                    <img src={nokaProd.image} alt="product image" />
+                    <h4>Title: {nokaProd.title}</h4>
+                    <p>Old Price: {nokaProd.oldPrice}</p>
+                    <h3>New price: {nokaProd.price}</h3>
+                    <p>Catagory: {nokaProd.category}</p>
+                    <button type="submit" onClick={() => {
+                        updateCart(nokaProd);
+                    }}>Add to card</button>
+                    <button type="submit" id="btn"  >Buy now {` at ${nokaProd.price}Rs`}</button>
+                </article>
+            ))}
+        </section>
+    )
+}
+
+export default Products;
