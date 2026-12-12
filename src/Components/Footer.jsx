@@ -12,8 +12,8 @@ let Footer = () => {
                     <h1>MY<span>SHOP</span></h1>
                     <p>
                         Explore the world of anime. Discover your
-                        favorite anime series, movies and characters on this site
-                        all in one place .
+                        favorite anime series, movies and characters 
+                        all in one place  .
                     </p>
                 </div>
 
